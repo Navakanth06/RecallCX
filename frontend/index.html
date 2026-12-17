@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecallCX | Customer Support</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">r</span><div><strong>RecallCX</strong><small>Customer support</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span>▣</span> Inbox</button>
+      <button class="nav-item" id="historyNav"><span>◷</span> Customer history</button>
+      <div class="sidebar-bottom">
+        <div class="team-card"><div class="avatar">RC</div><div><strong>Support team</strong><small>Demo workspace</small></div></div>
+        <div class="connection"><span class="status-dot"></span><span id="connectionText">Checking service…</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">CUSTOMER SERVICE / INBOX</p><h1>Conversations</h1></div>
+        <div class="top-actions"><span class="today-label">Support workspace</span><div class="avatar top-avatar">N</div></div>
+      </header>
+
+      <section class="workspace">
+        <div class="chat-column">
+          <div class="customer-header">
+            <div class="customer-avatar">R</div>
+            <div class="customer-meta"><h2 id="customerTitle">Rahul</h2><p>Customer ID: <span id="customerLabel">rahul</span></p></div>
+            <div class="customer-actions">
+              <label class="sr-only" for="customerId">Customer ID</label>
+              <input id="customerId" value="rahul" maxlength="80" aria-label="Customer ID">
+              <button class="small-button" id="loadHistory">Load customer</button>
+            </div>
+          </div>
+
+          <div class="conversation-label"><span>CONVERSATION</span><span id="conversationDate">TODAY</span></div>
+          <div class="messages" id="messages">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">✉</div>
+              <h3>Start a customer conversation</h3>
+              <p>Send a message to see how RecallCX uses customer history to provide a more informed response.</p>
+              <button class="outline-button" id="seedDemo">Load Rahul demo history</button>
+            </div>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="2" placeholder="Write a reply…" required></textarea>
+            <div class="composer-footer"><span>Enter to send · Shift + Enter for a new line</span><button type="submit" id="sendButton">Send message <span>↗</span></button></div>
+          </form>
+          <p class="disclaimer">RecallCX uses AI to draft support responses. Verify customer and order details before taking action.</p>
+        </div>
+
+        <aside class="details-column">
+          <div class="panel-heading"><div><p class="eyebrow">CUSTOMER DETAILS</p><h2>Customer profile</h2></div><span class="more">•••</span></div>
+          <div class="profile-block"><div class="profile-avatar">R</div><div><strong id="profileName">Rahul</strong><p id="profileId">rahul</p></div></div>
+          <div class="detail-row"><span>Memory status</span><strong class="memory-status"><i></i> Hindsight</strong></div>
+          <div class="detail-row"><span>Memory separation</span><strong>Per customer</strong></div>
+          <div class="panel-divider"></div>
+          <div class="memory-heading"><div><h3>Relevant history</h3><p>Retrieved from Hindsight</p></div><button id="refreshHistory" class="icon-button" title="Refresh history">↻</button></div>
+          <div id="memoryList" class="memory-list"><div class="memory-empty">Customer history will appear here after you load a customer.</div></div>
+          <div class="insight-card"><div class="insight-title"><span>✳</span> Customer insight</div><p id="insightText">Insights are generated from the customer's stored interactions.</p><button id="getInsights" class="text-button">Generate summary →</button></div>
+          <div class="panel-divider"></div>
+          <div class="quick-actions"><h3>Support actions</h3><button id="recordResolution" class="outline-button full-width">＋ Record a resolution</button><p>Only record a resolution after support has confirmed the outcome.</p></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
